@@ -1,0 +1,71 @@
+import React, { useState } from 'react';
+
+function App() {
+
+    // Vegetable array
+    const vegetables = [
+        { id: 1, name: "Tomato", price: 30 },
+        { id: 2, name: "Potato", price: 40 },
+        { id: 3, name: "Onion", price: 50 },
+        { id: 4, name: "Carrot", price: 60 }
+    ];
+
+    // State to store cart items
+    const [cart, setCart] = useState([]);
+
+    // Add vegetable to cart
+    function addToCart(veg) {
+        setCart([...cart, veg]);
+    }
+
+    // Remove vegetable from cart
+    function removeFromCart(index) {
+        setCart(cart.filter((item, i) => i !== index));
+    }
+
+    // Calculate total amount
+    const totalAmount = cart.reduce(
+        (total, item) => total + item.price, 0
+    );
+
+    return (
+        <div>
+            <h1>Vegetable Shopping Cart</h1>
+
+            <h2>Available Vegetables</h2>
+
+            <ul>
+                {vegetables.map((veg) => (
+                    <li key={veg.id}>
+                        {veg.name} - Rs.{veg.price}
+
+                        <button onClick={() => addToCart(veg)}>
+                            Add to Cart
+                        </button>
+                    </li>
+                ))}
+            </ul>
+
+            <h2>Shopping Cart</h2>
+
+            <ul>
+                {cart.map((item, index) => (
+                    <li key={index}>
+                        {item.name} - Rs.{item.price}
+
+                        <button onClick={() => removeFromCart(index)}>
+                            Remove
+                        </button>
+                    </li>
+                ))}
+            </ul>
+
+            <h3>Total Items: {cart.length}</h3>
+
+            <h3>Total Amount: Rs.{totalAmount}</h3>
+
+        </div>
+    );
+}
+
+export default App;
