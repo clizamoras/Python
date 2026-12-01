@@ -1,0 +1,49 @@
+import React, { useState } from 'react';
+
+function App() {
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
+    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
+
+    function greet() {
+        if (!firstName || !lastName || !email || !phone) {
+            alert("Please fill all fields");
+        }
+        else if (!email.includes("@") || !email.includes(".")) {
+            alert("Enter valid email");
+        }
+        else if (phone.length !== 10 || isNaN(phone)) {
+            alert("Enter valid phone number");
+        }
+        else {
+            alert("Hello " + firstName + " " + lastName + "!");
+        }
+    }
+
+    return (
+        <div>
+            <h2>Greeting Form</h2>
+
+            First Name:
+            <input onChange={(e) => setFirstName(e.target.value)} />
+            <br /><br />
+
+            Last Name:
+            <input onChange={(e) => setLastName(e.target.value)} />
+            <br /><br />
+
+            Email:
+            <input onChange={(e) => setEmail(e.target.value)} />
+            <br /><br />
+
+            Phone:
+            <input onChange={(e) => setPhone(e.target.value)} />
+            <br /><br />
+
+            <button onClick={greet}>Greet Me</button>
+        </div>
+    );
+}
+
+export default App;
