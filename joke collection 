@@ -1,0 +1,48 @@
+
+import React from 'react';
+
+// Custom Joke Component
+function Joke(props) {
+    return (
+        <div>
+            <h3>{props.setup}</h3>
+            <p>{props.punchline}</p>
+            <hr />
+        </div>
+    );
+}
+
+function App() {
+
+    // Array of joke objects
+    const jokes = [
+        {
+            id: 1,
+            setup: "Why did the computer go to the doctor?",
+            punchline: "Because it had a virus!"
+        },
+        {
+            id: 2,
+            setup: "Why was the math book sad?",
+            punchline: "Because it had too many problems!"
+        },
+        {
+            id: 3,
+            setup: "What do you call a sleeping bull?",
+            punchline: "A bulldozer!"
+        }
+    ];
+
+    return (
+        <div>
+            <h1>Jokes Collection</h1>
+
+            {jokes.map((joke) => (
+                <Joke key={joke.id} {...joke} />
+            ))}
+
+        </div>
+    );
+}
+
+export default App;
