@@ -1,0 +1,98 @@
+
+// Require MongoDB Node.js Driver
+const { MongoClient } = require('mongodb');
+
+// Connection URI
+const uri = 'mongodb://localhost:27017';
+
+// Database name
+const dbName = 'StudentDB';
+
+// Create MongoClient
+const client = new MongoClient(uri);
+
+async function main() {
+    try {
+        // Connect to MongoDB
+        await client.connect();
+        console.log('Connected to MongoDB');
+
+        // Select database
+        const db = client.db(dbName);
+
+        // Insert student details
+        await insertDocument(db);
+
+        // Display all student records
+        await findDocuments(db);
+
+        // Update student branch
+        await updateDocument(db);
+
+        // Display updated records
+        await findDocuments(db);
+
+        // Delete student record
+        await deleteDocument(db);
+
+    } catch (err) {
+        console.error(err);
+    } finally {
+        // Close connection
+        await client.close();
+        console.log('Disconnected from MongoDB');
+    }
+}
+
+// Insert student details
+async function insertDocument(db) {
+    const collection = db.collection('Students');
+
+    const result = await collection.insertOne({
+        USN: '1MS23CS001',
+        Name: 'Rahul',
+        Branch: 'CSE',
+        Semester: 5
+    });
+
+    console.log('Student inserted:', result.insertedId);
+}
+
+// Retrieve all student records
+async function findDocuments(db) {
+    const collection = db.collection('Students');
+
+    const cursor = collection.find();
+
+    console.log('Displaying Student Records:');
+
+    await cursor.forEach(doc => {
+        console.log(doc);
+    });
+}
+
+// Update branch based on USN
+async function updateDocument(db) {
+    const collection = db.collection('Students');
+
+    const result = await collection.updateOne(
+        { USN: '1MS23CS001' },
+        { $set: { Branch: 'ISE' } }
+    );
+
+    console.log('Student Updated:', result.modifiedCount);
+}
+
+// Delete student based on USN
+async function deleteDocument(db) {
+    const collection = db.collection('Students');
+
+    const result = await collection.deleteOne(
+        { USN: '1MS23CS001' }
+    );
+
+    console.log('Student Deleted:', result.deletedCount);
+}
+
+// Call main function
+main();
