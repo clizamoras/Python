@@ -1,0 +1,24 @@
+
+import React from 'react';
+
+function Student() {
+  return (
+    <div>
+      <h1>Student Details</h1>
+      <p>Name: Cliza</p>
+      <p>USN: 101</p>
+      <p>Department: CSE</p>
+      <p>College: SJEC</p>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Student />
+    </div>
+  );
+}
+
+export default App;
