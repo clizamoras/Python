@@ -1,0 +1,37 @@
+import React, { useState } from 'react';
+
+function App() {
+  const [a, setA] = useState(0);
+  const [b, setB] = useState(0);
+  const [result, setResult] = useState(0);
+
+  return (
+    <div>
+      <h1>Addition of Two Numbers</h1>
+
+      <input
+        type="number"
+        onChange={(e) => setA(Number(e.target.value))}
+        placeholder="Enter first number"
+      />
+
+      <br /><br />
+
+      <input
+        type="number"
+        onChange={(e) => setB(Number(e.target.value))}
+        placeholder="Enter second number"
+      />
+
+      <br /><br />
+
+      <button onClick={() => setResult(a + b)}>
+        Add
+      </button>
+
+      <h2>Result: {result}</h2>
+    </div>
+  );
+}
+
+export default App;
