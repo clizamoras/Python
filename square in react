@@ -1,0 +1,28 @@
+import React, { useState } from 'react';
+
+function App() {
+  const [num, setNum] = useState(0);
+  const [result, setResult] = useState(0);
+
+  return (
+    <div>
+      <h1>Square of a Number</h1>
+
+      <input
+        type="number"
+        placeholder="Enter a number"
+        onChange={(e) => setNum(Number(e.target.value))}
+      />
+
+      <br /><br />
+
+      <button onClick={() => setResult(num * num)}>
+        Find Square
+      </button>
+
+      <h2>Square: {result}</h2>
+    </div>
+  );
+}
+
+export default App;
