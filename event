@@ -1,0 +1,12 @@
+const EventEmitter = require('events');
+
+// Create an EventEmitter object
+const event = new EventEmitter();
+
+// Listen for an event
+event.on('message', function() {
+    console.log("Message received!");
+});
+
+// Trigger the event
+event.emit('message');
