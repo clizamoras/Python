@@ -1,0 +1,28 @@
+function calculateMarks(marks, callback) {
+    let total = 0;
+
+    for (let i = 0; i < marks.length; i++) {
+        total = total + marks[i];
+    }
+
+    let average = total / marks.length;
+
+    callback(total, average);
+}
+
+let marks = [85, 90, 75, 80, 95];
+
+calculateMarks(marks, function(total, average) {
+    console.log("Total Marks:", total);
+    console.log("Average Marks:", average);
+
+    if (average >= 90) {
+        console.log("Grade: A");
+    }
+    else if (average >= 75) {
+        console.log("Grade: B");
+    }
+    else {
+        console.log("Grade: C");
+    }
+});
